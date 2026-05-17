@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html class="h-full bg-gray-950">
+  <head>
+    <title><%= content_for(:title) || "SynergyCards" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="h-full text-gray-100 font-sans" data-controller="<%= content_for(:body_controller) %>">
+    <nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <%= link_to "SynergyCards", root_path, class: "text-indigo-400 font-bold text-lg tracking-tight" %>
+        <% if user_signed_in? %>
+          <%= link_to "Boards", boards_path, class: "text-gray-400 hover:text-white text-sm" %>
+        <% end %>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <% if user_signed_in? %>
+          <span class="text-gray-500"><%= current_user.email %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete,
+                class: "text-gray-400 hover:text-white" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "text-gray-400 hover:text-white" %>
+          <%= link_to "Sign up", new_user_registration_path, class: "bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded" %>
+        <% end %>
+      </div>
+    </nav>
+
+    <% if notice %>
+      <div class="bg-green-900 border border-green-700 text-green-200 text-sm px-4 py-2 text-center">
+        <%= notice %>
+      </div>
+    <% end %>
+    <% if alert %>
+      <div class="bg-red-900 border border-red-700 text-red-200 text-sm px-4 py-2 text-center">
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>

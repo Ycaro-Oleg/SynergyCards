@@ -1,0 +1,25 @@
+<%= form_with model: board, class: "space-y-5" do |f| %>
+  <% if board.errors.any? %>
+    <div class="bg-red-900 border border-red-700 text-red-200 text-sm px-4 py-3 rounded">
+      <% board.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-sm text-gray-400 mb-1" %>
+    <%= f.text_field :name, class: "w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:outline-none focus:border-indigo-500", placeholder: "My Project" %>
+  </div>
+
+  <div>
+    <%= f.label :github_repo, "GitHub Repo (owner/repo)", class: "block text-sm text-gray-400 mb-1" %>
+    <%= f.text_field :github_repo, class: "w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:outline-none focus:border-indigo-500", placeholder: "acme/my-app" %>
+  </div>
+
+  <div class="flex items-center gap-4 pt-2">
+    <%= f.submit board.persisted? ? "Save Changes" : "Create Board",
+          class: "bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded font-medium cursor-pointer" %>
+    <%= link_to "Cancel", board.persisted? ? board_path(board) : boards_path, class: "text-gray-500 hover:text-gray-300 text-sm" %>
+  </div>
+<% end %>

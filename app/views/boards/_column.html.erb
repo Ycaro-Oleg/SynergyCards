@@ -1,0 +1,39 @@
+<div class="w-72 shrink-0 bg-gray-900 rounded-lg flex flex-col"
+     id="column-<%= column.id %>">
+
+  <%# Column header %>
+  <div class="flex items-center justify-between px-4 py-3 border-b border-gray-800">
+    <div class="flex items-center gap-2">
+      <span class="font-medium text-sm text-gray-200"><%= column.name %></span>
+      <span class="text-xs text-gray-500 bg-gray-800 px-1.5 py-0.5 rounded">
+        <%= column.cards.count %>
+        <% if column.wip_limit %>
+          / <%= column.wip_limit %>
+        <% end %>
+      </span>
+    </div>
+    <% if column.at_wip_limit? %>
+      <span class="text-xs text-red-400 font-medium">WIP</span>
+    <% end %>
+  </div>
+
+  <%# Cards list (SortableJS target) %>
+  <div class="flex flex-col gap-2 p-3 flex-1 min-h-[120px]"
+       id="cards-column-<%= column.id %>"
+       data-controller="sortable"
+       data-sortable-column-id-value="<%= column.id %>"
+       data-sortable-board-id-value="<%= column.board.slug %>">
+
+    <% column.cards.each do |card| %>
+      <%= render "cards/card", card: card %>
+    <% end %>
+  </div>
+
+  <%# Add card link %>
+  <div class="px-3 pb-3">
+    <%= link_to new_board_card_path(column.board, column_id: column.id),
+          class: "block text-center text-xs text-gray-600 hover:text-gray-400 py-1 rounded hover:bg-gray-800" do %>
+      + Add card
+    <% end %>
+  </div>
+</div>

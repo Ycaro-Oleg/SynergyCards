@@ -1,0 +1,2 @@
+class ProcessedWebhook < ApplicationRecord
+end

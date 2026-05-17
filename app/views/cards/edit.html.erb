@@ -1,0 +1,19 @@
+<div class="max-w-lg mx-auto px-6 py-10">
+  <h1 class="text-xl font-bold mb-6">Edit Card</h1>
+  <%= form_with model: [@board, @card], class: "space-y-5" do |f| %>
+    <div>
+      <%= f.label :title, class: "block text-sm text-gray-400 mb-1" %>
+      <%= f.text_field :title, class: "w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:outline-none focus:border-indigo-500" %>
+    </div>
+
+    <div>
+      <%= f.label :body, "Description (Markdown)", class: "block text-sm text-gray-400 mb-1" %>
+      <%= f.text_area :body, rows: 8, class: "w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:outline-none focus:border-indigo-500 font-mono text-sm" %>
+    </div>
+
+    <div class="flex items-center gap-4 pt-2">
+      <%= f.submit "Save Changes", class: "bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded font-medium cursor-pointer" %>
+      <%= link_to "Cancel", board_path(@board), class: "text-gray-500 hover:text-gray-300 text-sm" %>
+    </div>
+  <% end %>
+</div>

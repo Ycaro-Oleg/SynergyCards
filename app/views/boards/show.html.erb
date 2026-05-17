@@ -1,0 +1,31 @@
+<%= content_for :title, @board.name %>
+
+<div class="flex flex-col h-[calc(100vh-57px)]"
+     data-controller="board"
+     data-board-slug-value="<%= @board.slug %>">
+
+  <%# Board header %>
+  <div class="flex items-center justify-between px-6 py-3 bg-gray-900 border-b border-gray-800 shrink-0">
+    <div class="flex items-center gap-3">
+      <h1 class="font-bold text-lg"><%= @board.name %></h1>
+      <% if @board.github_repo.present? %>
+        <span class="text-gray-500 text-sm"><%= @board.github_repo %></span>
+      <% end %>
+    </div>
+    <div class="flex items-center gap-3 text-sm">
+      <%= link_to "Settings", edit_board_path(@board), class: "text-gray-400 hover:text-white" %>
+      <%= link_to "New Card", new_board_card_path(@board, column_id: @columns.first&.id), class: "bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded" %>
+    </div>
+  </div>
+
+  <%# Kanban columns %>
+  <div class="flex gap-4 p-6 overflow-x-auto flex-1 items-start">
+    <% @columns.each do |column| %>
+      <%= render "boards/column", column: column %>
+    <% end %>
+  </div>
+</div>
+
+<%# Card detail modal (Turbo Frame) %>
+<%= turbo_frame_tag "card_modal" do %>
+<% end %>

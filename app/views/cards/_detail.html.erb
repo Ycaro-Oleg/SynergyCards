@@ -1,0 +1,43 @@
+<%= turbo_frame_tag "card_modal" do %>
+  <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
+       data-controller="modal">
+
+    <div class="bg-gray-900 border border-gray-800 rounded-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
+
+      <%# Modal header %>
+      <div class="flex items-start justify-between p-6 border-b border-gray-800">
+        <div class="flex-1">
+          <h2 class="text-lg font-semibold text-white mb-1"><%= card.title %></h2>
+          <% if card.linked_to_pr? %>
+            <a href="<%= card.github_pr_url %>" target="_blank"
+               class="text-sm text-indigo-400 hover:text-indigo-300">
+              PR #<%= card.github_pr_number %> &rarr; <%= card.github_pr_url %>
+            </a>
+          <% end %>
+        </div>
+        <div class="flex items-center gap-2 ml-4">
+          <%= link_to "Edit", edit_board_card_path(card.board, card), class: "text-sm text-gray-400 hover:text-white" %>
+          <%= link_to "Close", board_path(card.board), data: { turbo_frame: "card_modal" }, class: "text-gray-600 hover:text-white text-xl leading-none" %>
+        </div>
+      </div>
+
+      <%# Card body %>
+      <% if card.body.present? %>
+        <div class="px-6 py-4 prose prose-invert prose-sm max-w-none border-b border-gray-800">
+          <%= raw MarkdownRenderer.render(card.body) %>
+        </div>
+      <% end %>
+
+      <%# Timeline %>
+      <div class="px-6 py-4">
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Timeline</h3>
+        <div class="space-y-3">
+          <% events.each do |event| %>
+            <%= render "cards/event", event: event %>
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<% end %>
